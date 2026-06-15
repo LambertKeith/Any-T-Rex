@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Any-T-Rex</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel" aria-label="Any-T-Rex game">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Offline runner</p>
+            <h1>Any-T-Rex</h1>
+          </div>
+          <div class="scoreboard" aria-live="polite">
+            <span>Score <strong id="scoreLabel">00000</strong></span>
+            <span>HI <strong id="highScoreLabel">00000</strong></span>
+          </div>
+        </header>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="420" aria-label="Any-T-Rex canvas game"></canvas>
+        </div>
+
+        <footer class="controls">
+          <button id="startButton" type="button">Start</button>
+          <button id="pauseButton" type="button">Pause</button>
+          <span id="statusLabel">Space / tap to start, ArrowDown to duck.</span>
+        </footer>
+
+        <aside class="theme-editor" id="themeEditor" aria-label="Theme editor">
+          <div class="theme-editor__header">
+            <h2>Theme</h2>
+            <button id="resetThemeButton" type="button">Reset</button>
+          </div>
+          <div class="theme-grid">
+            <label>Runner stand <input id="runnerStandInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Runner jump <input id="runnerJumpInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Runner duck <input id="runnerDuckInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Obstacle small <input id="obstacleSmallInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Obstacle large <input id="obstacleLargeInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Obstacle bird <input id="obstacleBirdInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Scene background <input id="sceneBackgroundInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Scene ground <input id="sceneGroundInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Scene cloud <input id="sceneCloudInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Scene moon <input id="sceneMoonInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Scene star <input id="sceneStarInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Decor collectible <input id="decorCollectibleInput" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+            <label>Jump effect <input id="jumpEffectInput" type="file" accept="image/png,image/jpeg,image/webp" multiple /></label>
+            <label>Land effect <input id="landEffectInput" type="file" accept="image/png,image/jpeg,image/webp" multiple /></label>
+            <label>Duck effect <input id="duckEffectInput" type="file" accept="image/png,image/jpeg,image/webp" multiple /></label>
+            <label>Fast drop effect <input id="fastDropEffectInput" type="file" accept="image/png,image/jpeg,image/webp" multiple /></label>
+            <label>Score effect <input id="scoreEffectInput" type="file" accept="image/png,image/jpeg,image/webp" multiple /></label>
+            <label>Crash effect <input id="crashEffectInput" type="file" accept="image/png,image/jpeg,image/webp" multiple /></label>
+            <label>Jump audio <input id="jumpAudioInput" type="file" accept="audio/mpeg,audio/wav,audio/ogg" /></label>
+            <label>Land audio <input id="landAudioInput" type="file" accept="audio/mpeg,audio/wav,audio/ogg" /></label>
+            <label>Score audio <input id="scoreAudioInput" type="file" accept="audio/mpeg,audio/wav,audio/ogg" /></label>
+            <label>Fast drop audio <input id="fastDropAudioInput" type="file" accept="audio/mpeg,audio/wav,audio/ogg" /></label>
+            <label>Crash audio <input id="crashAudioInput" type="file" accept="audio/mpeg,audio/wav,audio/ogg" /></label>
+          </div>
+          <div class="theme-transform-grid">
+            <label>
+              Adjust slot
+              <select id="transformSlotSelect">
+                <option value="runner.stand">Runner stand</option>
+                <option value="runner.jump">Runner jump</option>
+                <option value="runner.duck">Runner duck</option>
+                <option value="obstacle.small">Obstacle small</option>
+                <option value="obstacle.large">Obstacle large</option>
+                <option value="obstacle.bird">Obstacle bird</option>
+                <option value="scene.background">Scene background</option>
+                <option value="scene.ground">Scene ground</option>
+                <option value="scene.cloud">Scene cloud</option>
+                <option value="scene.moon">Scene moon</option>
+                <option value="scene.star">Scene star</option>
+                <option value="decor.collectible">Decor collectible</option>
+              </select>
+            </label>
+            <label>Scale <input id="scaleInput" type="range" min="0.2" max="3" step="0.1" value="1" /></label>
+            <label>Offset X <input id="offsetXInput" type="range" min="-240" max="240" step="1" value="0" /></label>
+            <label>Offset Y <input id="offsetYInput" type="range" min="-240" max="240" step="1" value="0" /></label>
+            <label>Opacity <input id="opacityInput" type="range" min="0" max="1" step="0.05" value="1" /></label>
+            <label>
+              Fit
+              <select id="fitModeSelect">
+                <option value="contain">Contain</option>
+                <option value="cover">Cover</option>
+                <option value="stretch">Stretch</option>
+              </select>
+            </label>
+          </div>
+          <p id="themeStatus" class="theme-status">Custom assets stay in this browser.</p>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
